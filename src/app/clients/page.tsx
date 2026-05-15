@@ -1,8 +1,8 @@
 'use client'
 
-import { useEffect, useState, useMemo } from 'react'
+import { useEffect, useState, useMemo, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { Search, Filter, MoreHorizontal, UserPlus, Loader2, X } from 'lucide-react'
+import { Search, MoreHorizontal, UserPlus, Loader2, X } from 'lucide-react'
 import Link from 'next/link'
 import { createClient } from '@/lib/supabase/client'
 import { STATUS_LABELS, STATUS_DOT, type ClientStatus, type ClientType } from '@/types/database'
@@ -17,7 +17,7 @@ type ClientRow = {
   updated_at: string
 }
 
-export default function ClientsPage() {
+function ClientsContent() {
   const router = useRouter()
   const searchParams = useSearchParams()
   const typeFilter = searchParams.get('type') as ClientType | null
@@ -35,7 +35,7 @@ export default function ClientsPage() {
       query = query.eq('client_type', typeFilter)
     }
 
-    const { data, error } = await query.order('updated_at', { ascending: false })
+    const { data } = await query.order('updated_at', { ascending: false })
 
     if (data) {
       setClients(data as ClientRow[])
@@ -184,5 +184,18 @@ export default function ClientsPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function ClientsPage() {
+  return (
+    <Suspense fallback={
+      <div className="flex flex-col items-center justify-center h-[60vh] text-gray-400 gap-4">
+        <Loader2 className="w-8 h-8 animate-spin" />
+        <p className="text-sm font-medium">Φόρτωση σελίδας...</p>
+      </div>
+    }>
+      <ClientsContent />
+    </Suspense>
   )
 }
