@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { chatAssistant } from '@/lib/ai/gemini';
 import { createClient } from '@/lib/supabase/server';
 
+export const dynamic = 'force-dynamic';
+
 export async function POST(request: Request) {
   try {
     const { query } = await request.json();
@@ -11,7 +13,7 @@ export async function POST(request: Request) {
     }
 
     // Fetch some basic context to help the AI
-    const supabase = createClient();
+    const supabase = await createClient();
     
     // Get stats
     const { count: clientCount } = await supabase.from('clients').select('*', { count: 'exact', head: true });

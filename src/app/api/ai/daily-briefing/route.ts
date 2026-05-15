@@ -2,6 +2,8 @@ import { NextResponse } from 'next/server';
 import { geminiModel } from '@/lib/ai/gemini';
 import { createClient } from '@/lib/supabase/server';
 
+export const dynamic = 'force-dynamic';
+
 export async function GET() {
   try {
     const supabase = await createClient();
