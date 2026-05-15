@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { CheckCircle2, XCircle, Wrench, MinusCircle, ChevronDown, ChevronUp, Loader2 } from 'lucide-react'
+import { CheckCircle2, XCircle, Wrench, MinusCircle, ChevronDown, ChevronUp, Loader2, FolderOpen } from 'lucide-react'
 import type { DocumentStatus, PipelineStepStatus, ClientPipelineStep, ClientDocument } from '@/types/database'
 import { createClient } from '@/lib/supabase/client'
 
